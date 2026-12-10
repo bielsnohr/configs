@@ -18,3 +18,5 @@
 	defaultBranch = main
 [credential]
 	helper = cache
+[safe]
+	bareRepository = explicit

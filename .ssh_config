@@ -12,6 +12,14 @@
 
 ServerAliveInterval 10
 
+Host inference-tunnel
+    HostName cumulus-login.hpc.l
+    User mbluteau
+    LocalForward 8001 gpu001.head.cm.hpc.local:8001
+    ExitOnForwardFailure yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
 Host bluemira-training
 	User bluemira
 	#HostName bluemira-b250m-d3h.ccfepc.ccfe.ac.uk

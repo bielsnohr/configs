@@ -18,6 +18,10 @@
           - rclone
           - openfortivpn
           - ppp
+          # Carpentries Workbench dependencies
+          - cmake
+          - libharfbuzz-dev
+          - libfribidi-dev
 
     - name: Clean up
       ansible.builtin.apt:

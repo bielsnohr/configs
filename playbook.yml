@@ -16,6 +16,7 @@
         - git
         - vim-gtk3
         - make
+        - cmake
         - curl
         - inkscape
         - gimp
@@ -35,6 +36,7 @@
         - shfmt
         - chrome-gnome-shell # for GNOME extensions
         - terminator # should also set the default terminal app
+        - ghostty
         - fish
         - pdftk-java
         - fzf
