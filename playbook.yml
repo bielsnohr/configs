@@ -212,7 +212,6 @@
       cmd: "uv generate-shell-completion > {{ completion_file }}"
       creates: "{{ completion_file }}"
     when: uv_install is success
-    become: true
     become_user: "{{ target_user }}"
 
   - name: Remove any apt-based packages that conflict with docker

@@ -23,3 +23,4 @@ fish_add_path --global ~/bin ~/.npm-global/bin ~/.local/bin ~/gems/bin ~/.local/
 abbr -a -- sb 'cd ~/work/projects/step_bluemira/code/ && code step-blueprint-develop.code-workspace'
 abbr -a -- crm 'cd ~/work/projects/crm/crfax && code .'
 alias bat="batcat"
+alias ll="ls -lAh" # overrides fish's built-in ll to include hidden files
