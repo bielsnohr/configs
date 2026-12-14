@@ -185,6 +185,9 @@ with success:
   }
   }
   ```
+7. Run the fish helper function `oc` which will set up the ssh tunnel and launch opencode in a
+   sandbox. Pass any environment variables that might be needed in the sandbox, like setting the
+   `uv` virtual environment path so it doesn't clobber your projects venv.
 
 ## Work Setup
 
@@ -224,11 +227,14 @@ sudo apt-get -o Acquire::http::No-Cache=true -o Acquire::http::Pipeline-Depth=0 
 
 Source: <https://github.com/retorquere/zotero-deb/issues/118>
 
-## Ubuntu System Update
+## Ubuntu Release Upgrade
 
 ### 24 -> 26
 
-Follow steps above. Because of system Python changes, you will need to run `pipx reinstall-all` instead of `pipx install`.
+Run `sudo do-release-upgrade --allow-third-party`.
+
+Then, follow steps above for a fresh install. Because of system Python changes, you will need to run
+`pipx reinstall-all` instead of `pipx install`.
 
 Unfortunately, Firefox will probably get replaced by the snap version,
 and ansible won't pick this up because the Firefox binary will be on the system,
@@ -240,7 +246,8 @@ so had to re-authenticate.
 
 There was also a manual transfer of source `.list` to `.sources` file type for the 3rd party software sources I use.
 
-It also appears that the installation of VS Code has changed so that the fish script is no longer necessary.
+It also appears that the installation of VS Code has changed, so I have added a proper `vscode.yaml`
+ansible task.
 
 ## TODO
 

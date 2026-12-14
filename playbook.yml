@@ -69,7 +69,7 @@
   - name: Remove un-needed or conflicting snap packages
     community.general.snap:
       name: "{{ item }}"
-      state: absent
+      state: disabled
     loop:
       - snap-store
 
@@ -176,12 +176,14 @@
     ansible.builtin.shell:
       cmd: curl -fsSL https://ollama.com/install.sh | sh
       creates: /usr/local/bin/ollama
+    tags: [never, local-llm]
 
   - name: Install llm cli
     ansible.builtin.shell:
       cmd: pipx install llm && llm install llm-ollama
       creates: ~/.local/bin/llm
     become_user: "{{ target_user }}"
+    tags: [never, local-llm]
 
   - name: Install uv for Python
     ansible.builtin.shell:
