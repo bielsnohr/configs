@@ -1,0 +1,64 @@
+---
+# Install Firefox as a .deb from the Mozilla Team PPA.
+# The snap and flatpak builds break password manager integrations, and the
+# Ubuntu archive "firefox" package is just a transitional package for the snap.
+# Usage: import_tasks: firefox/firefox.yml  (requires become: true)
+
+- name: Gather distribution facts if not already present
+  ansible.builtin.setup:
+    gather_subset: [min]
+  when: ansible_facts['distribution_release'] is not defined
+
+- name: Remove firefox snap
+  community.general.snap:
+    name: firefox
+    state: absent
+
+- name: Pin firefox to the Mozilla Team PPA and block the Ubuntu snap transitional package
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/firefox/mozilla_apt_preferences"
+    dest: /etc/apt/preferences.d/mozilla
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Find Mozilla Team PPA sources created by add-apt-repository
+  ansible.builtin.find:
+    paths: /etc/apt/sources.list.d
+    patterns: ["mozillateam-ubuntu-ppa-*"]
+  register: old_mozilla_sources
+
+- name: Remove old Mozilla Team PPA sources so they don't conflict
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ old_mozilla_sources.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+
+- name: Add Mozilla Team PPA
+  ansible.builtin.deb822_repository:
+    name: mozillateam-ppa
+    types: deb
+    uris: https://ppa.launchpadcontent.net/mozillateam/ppa/ubuntu/
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: main
+    # Launchpad PPA for Mozilla Team, 738BEB9321D1AAEC13EA9391AEBDF4819BE21867
+    signed_by: https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x738BEB9321D1AAEC13EA9391AEBDF4819BE21867
+
+- name: Allow unattended upgrades from the Mozilla Team PPA
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/51unattended-upgrades-firefox
+    content: |
+      Unattended-Upgrade::Allowed-Origins:: "LP-PPA-mozillateam:{{ ansible_facts['distribution_release'] }}";
+    owner: root
+    group: root
+    mode: "0644"
+
+# state: latest (rather than present) so that if a release upgrade swaps in
+# Ubuntu's snap transitional package, the pin forces it back to the PPA deb.
+- name: Install firefox from the Mozilla Team PPA
+  ansible.builtin.apt:
+    name: firefox
+    state: latest
+    update_cache: true

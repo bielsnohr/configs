@@ -236,10 +236,9 @@ Run `sudo do-release-upgrade --allow-third-party`.
 Then, follow steps above for a fresh install. Because of system Python changes, you will need to run
 `pipx reinstall-all` instead of `pipx install`.
 
-Unfortunately, Firefox will probably get replaced by the snap version,
-and ansible won't pick this up because the Firefox binary will be on the system,
-so manually run `fish firefox/firefox.fish`.
-It must be possible to specify in the update configuration that Firefox should not be touched.
+Firefox will probably get replaced by the snap version.
+Re-running the playbook (`--tags firefox` is enough) fixes this:
+the PPA source is re-pointed at the new release and the apt pin forces the deb back in.
 
 Network configuration also got reset for some reason,
 so had to re-authenticate.

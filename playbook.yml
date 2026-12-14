@@ -34,7 +34,8 @@
         - shellcheck
         - shfmt
         - chrome-gnome-shell # for GNOME extensions
-        - terminator # should also set the default terminal app
+        - terminator
+        - ghostty # set as default terminal below
         - fish
         - pdftk-java
         - fzf
@@ -66,7 +67,7 @@
       autoclean: true
       autoremove: true
   
-  - name: Remove un-needed or conflicting snap packages
+  - name: Disable snap store
     community.general.snap:
       name: "{{ item }}"
       state: disabled
@@ -77,6 +78,19 @@
     ansible.builtin.user:
       name: "{{ target_user }}"
       shell: /usr/bin/fish
+
+  # Since Ubuntu 25.04, GNOME launches terminals via xdg-terminal-exec rather
+  # than update-alternatives (x-terminal-emulator). It reads
+  # ~/.config/<desktop>-xdg-terminals.list, checking each entry of
+  # $XDG_CURRENT_DESKTOP (ubuntu:GNOME) in order, so the ubuntu- file wins.
+  - name: Set default terminal to ghostty
+    ansible.builtin.copy:
+      dest: "/home/{{ target_user }}/.config/ubuntu-xdg-terminals.list"
+      content: |
+        com.mitchellh.ghostty.desktop
+      owner: "{{ target_user }}"
+      group: "{{ target_group }}"
+      mode: "0644"
 
   - name: Install some ansible stuff for working in VS Code
     ansible.builtin.shell:
@@ -146,9 +160,8 @@
       creates: /usr/share/code/code
 
   - name: Install firefox
-    ansible.builtin.shell:
-      cmd: fish firefox/firefox.fish
-      creates: /usr/bin/firefox
+    import_tasks: firefox/firefox.yml
+    tags: firefox
   
   - name: PWAs for Firefox native package
     ansible.builtin.shell:

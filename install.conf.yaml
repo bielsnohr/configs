@@ -28,10 +28,6 @@
       path: zotero/engines.json
       force: true
     ~/.local/share/applications/weekly_planner.desktop: desktop/weekly_planner.desktop
-    /etc/apt/preferences.d/mozilla:
-      path: firefox/mozilla_apt_preferences
-      force: true
-      root: true
     ~/.config/ghostty/config: ghostty_config
 
 - create:
