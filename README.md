@@ -189,6 +189,34 @@ with success:
    sandbox. Pass any environment variables that might be needed in the sandbox, like setting the
    `uv` virtual environment path so it doesn't clobber your projects venv.
 
+### Firefox Progressive Web Apps (PWAs)
+
+The FirefoxPWA extension allows for certain webpages to be run like they are local apps.
+The following steps will ensure that each web app (which should run in its own profile) has a
+standard set of extensions to work with my setup (e.g. password manager).
+
+1. Create an app for any website. Make sure to select "create a new profile" from one of the drop downs.
+2. Find the profile ID from the profile tab of the extension.
+3. Open the dummy web app and install the following extensions: keepassxc, ublock origin, noscript
+   (probably not necessary).
+4. Click the KeePassXC extension and connect it to the native app, giving it a name like
+   "firefoxpwa".
+5. Close the dummy web app.
+6. Copy the web apps profile to a template location:
+   
+   ```bash
+   cp -r ~/.local/share/firefoxpwa/profiles/<ID> ~/.local/share/firefoxpwa/template
+   ```
+
+   Then delete any lock related files:
+
+   ```bash
+   find . -name "*lock*" -type f -delete
+   ```
+7. Set that folder as the "default template location" under the settings cog of the extension's
+   pop-up.
+8. When creating new app, use "Create a new profile automatically" which will use the template from above.
+
 ## Work Setup
 
 See the separate [work setup](./work_setup.md) document.
