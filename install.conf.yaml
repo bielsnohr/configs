@@ -3,7 +3,21 @@
       create: true
       relink: true
 
-- clean: ["~"]
+# Remove dead symlinks that point into this repo (e.g. after deleting a file
+# here). Only links into the repo are removed unless `force: true` is set.
+# Add `recursive: true` for directories populated via glob links.
+- clean:
+    ~/:
+    ~/bin:
+    ~/.ssh:
+    ~/.vim/bundle:
+    ~/.ipython/profile_default:
+    ~/.config/ghostty:
+    ~/.config/terminator:
+    ~/.local/share/applications:
+    ~/Zotero/locate:
+    ~/.config/fish:
+      recursive: true
 
 - link:
     ~/.vimrc: .vimrc
