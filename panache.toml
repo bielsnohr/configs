@@ -1,0 +1,6 @@
+flavor = "pandoc"
+
+[format]
+wrap = "semantic"
+line-width = 200
+horizontal-rule-style = "compact"
