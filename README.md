@@ -278,14 +278,18 @@ ansible task.
 
 ## TODO
 
+- [ ] I have started my own personalised setup for using OpenCode in a Docker Sandbox with various
+  agents; consider how this might be integrated here or whether it is better as a submodule or just
+  separate; currently under `~/workspace/sandboxed-opencode/`
+  - In the same vein, I have created a shared skill for documentation generation. Source is
+    `~/Default Project/diataxis-docs/` but then the zip file has been put in `~/.config/opencode/skills/diataxis-docs`
 - [ ] Look into using https://github.com/PeterMosmans/ansible-role-customize-gnome for setting
   various Gnome configs and notably this would enable extensions to sync
 - [ ] Consider if something like `chezmoi` is better than `dotbot`. It seems to be the most popular
   dotfile manager at the moment.
 - [ ] Figure out how to update `appimaged` properly
+  - I believe something like `soar` might fit the bill
 - [ ] Add instructions for ProtonVPN if it proves useful: <https://protonvpn.com/support/official-linux-vpn-ubuntu/>
 - [ ] Move AppImage setup to ansible
 - [ ] automatically add key shortcut for Keepass autocomplete
-- use of `ukaea_mount.sh` requires creation of `~/linux_{home,work}`, so put
-  this in makefile as well
 
